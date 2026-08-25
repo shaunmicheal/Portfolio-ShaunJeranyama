@@ -6,23 +6,24 @@ function SkillBar({ skill }) {
   useEffect(() => {
     const timer = setTimeout(() => {
       setWidth(skill.percentage);
-    }, 100);
+    }, 150);
 
     return () => clearTimeout(timer);
   }, [skill.percentage]);
 
   return (
-    <div className="flex items-center gap-4">
-      <span className="text-white font-semibold w-28">{skill.name}</span>
-
-      <div className="flex-1 bg-zinc-800 rounded-full h-4 overflow-hidden">
-        <div
-          className="bg-purple-500 h-full rounded-full transition-all duration-1000 ease-out"
-          style={{ width: `${width}%` }}
-        ></div>
+    <div className="flex flex-col gap-1.5 w-full">
+      <div className="flex justify-between items-center text-sm font-semibold">
+        <span className="text-gray-200">{skill.name}</span>
+        <span className="text-amber-400 font-mono">{width}%</span>
       </div>
 
-      <span className="text-gray-400 w-12 text-right">{width}%</span>
+      <div className="w-full bg-[#1A1C23] rounded-full h-2.5 overflow-hidden p-0.5 border border-gray-800">
+        <div
+          className="bg-amber-500 h-full rounded-full transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(245,158,11,0.5)]"
+          style={{ width: `${width}%` }}
+        />
+      </div>
     </div>
   );
 }

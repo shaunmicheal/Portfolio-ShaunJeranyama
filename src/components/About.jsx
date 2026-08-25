@@ -1,75 +1,89 @@
+import { HiDownload } from "react-icons/hi";
 import AboutPic from "../assets/aboutPic/my pic.jpeg";
-import Resume from "../assets/documents/Shaun Resume.pdf";
+import Resume from "../assets/documents/Shaun Jeranyama CV.pdf";
 
 function About() {
+  const infoDetails = [
+    { label: "Name", value: "Shaun Jeranyama" },
+    { label: "Email", value: "shaunjeranyama@gmail.com" },
+    { label: "Location", value: "Harare, Zimbabwe" },
+    { label: "Education", value: "Uncommon.org Bootcamp" },
+  ];
+
+  const stats = [
+    { count: "1+", label: "Years Experience" },
+    { count: "15+", label: "Projects Completed" },
+    { count: "8+", label: "Tech Stack Tools" },
+    { count: "100%", label: "Client Commitment" },
+  ];
+
   return (
-    <section className="bg-black flex flex-col gap-16 px-6 md:px-16 py-16 md:py-20">
-      <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-        <div>
-          <img
-            src={AboutPic}
-            alt="Shaun Jeranyama"
-            className="w-64 md:w-80 rounded-2xl object-cover animate-float"
-          />
+    <section className="bg-[#0B0C10] text-gray-100 min-h-screen px-6 sm:px-10 md:px-16 py-16 md:py-24 flex flex-col gap-16 justify-center">
+      <div className="max-w-7xl mx-auto w-full flex flex-col lg:flex-row items-center justify-between gap-12">
+        <div className="relative flex items-center justify-center w-full lg:w-1/2">
+          <div className="absolute inset-0 bg-amber-500/10 blur-3xl rounded-full pointer-events-none" />
+
+          <div className="relative p-2 bg-gradient-to-b from-amber-500/30 via-transparent to-amber-500/10 rounded-2xl border border-amber-500/20 shadow-2xl">
+            <img
+              src={AboutPic}
+              alt="Shaun Jeranyama"
+              className="w-72 sm:w-80 md:w-96 rounded-xl object-cover shadow-lg"
+            />
+          </div>
         </div>
 
-        <div className="flex flex-col gap-4 max-w-xl text-center md:text-left items-center md:items-start">
-          <h2 className="text-4xl md:text-5xl font-bold text-white">
-            About Me
-          </h2>{" "}
-          <br />
-          <p className="text-gray-400 text-xl">
-            I'm a software development student specializing in full-stack web
-            development, currently building projects with Python, React,
-            TailwindCss and Javascript.
+        <div className="flex flex-col gap-6 max-w-xl text-center lg:text-left items-center lg:items-start w-full">
+          <div>
+            <p className="text-amber-500 font-semibold tracking-widest text-sm uppercase">
+              ABOUT ME
+            </p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-1">
+              Building Digital Solutions That Make a Difference
+            </h2>
+          </div>
+
+          <p className="text-gray-400 text-base sm:text-lg leading-relaxed">
+            I'm a full stack developer with a strong focus on backend systems. I
+            build fast, scalable and user friendly web applications utilizing
+            modern technologies across the PERN and MERN stacks.
           </p>
-          <ul className="flex flex-col gap-2 text-gray-300 text-left">
-            <li>
-              <span className="font-semibold text-white">Location:</span>{" "}
-              Harare, Zimbabwe
-            </li>
-            <li>
-              <span className="font-semibold text-white">Education:</span>{" "}
-              Uncommon Bootcamp
-            </li>
-            <li>
-              <span className="font-semibold text-white">Email:</span>{" "}
-              shaunjeranyama@gmail.com
-            </li>
-            <li>
-              <span className="font-semibold text-white">Name:</span> Shaun
-              Jeranyama
-            </li>
-            <li>
-              <span className="font-semibold text-white">Nationality:</span>{" "}
-              Zimbabwean
-            </li>
-          </ul>
+
+          <div className="w-full bg-[#12131A] p-6 rounded-2xl border border-gray-800/80 shadow-inner grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-left">
+            {infoDetails.map((item, index) => (
+              <div key={index} className="flex flex-col">
+                <span className="text-gray-500 text-xs font-semibold uppercase tracking-wider">
+                  {item.label}:
+                </span>
+                <span className="text-gray-200 font-medium truncate">
+                  {item.value}
+                </span>
+              </div>
+            ))}
+          </div>
+
           <a
             href={Resume}
             download="Shaun_Jeranyama_Resume.pdf"
-            className="bg-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-purple-700 transition w-fit mt-2"
+            className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-black font-bold px-7 py-3.5 rounded-full transition duration-300 shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer mt-2"
           >
-            Download Resume
+            DOWNLOAD RESUME <HiDownload className="text-lg" />
           </a>
         </div>
       </div>
-
-      <div className="flex flex-wrap gap-6 md:gap-8 justify-center">
-        <div className="bg-zinc-900 rounded-xl w-40 md:w-48 px-6 md:px-8 py-6 text-center hover:bg-zinc-800 hover:-translate-y-2 transition duration-300 cursor-pointer">
-          <h3 className="text-3xl font-bold text-purple-400">1+</h3>
-          <p className="text-gray-400 mt-2">Years Learning</p>
-        </div>
-
-        <div className="bg-zinc-900 rounded-xl w-40 md:w-48 px-6 md:px-8 py-6 text-center hover:bg-zinc-800 hover:-translate-y-2 transition duration-300 cursor-pointer">
-          <h3 className="text-3xl font-bold text-purple-400">15+</h3>
-          <p className="text-gray-400 mt-2">Projects</p>
-        </div>
-
-        <div className="bg-zinc-900 rounded-xl w-40 md:w-48 px-6 md:px-8 py-6 text-center hover:bg-zinc-800 hover:-translate-y-2 transition duration-300 cursor-pointer">
-          <h3 className="text-3xl font-bold text-purple-400">5+</h3>
-          <p className="text-gray-400 mt-2">Technologies</p>
-        </div>
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-6">
+        {stats.map((stat, idx) => (
+          <div
+            key={idx}
+            className="bg-[#12131A] border border-gray-800 rounded-2xl p-6 text-center hover:border-amber-500/40 hover:-translate-y-1 transition duration-300 shadow-md group"
+          >
+            <h3 className="text-3xl sm:text-4xl font-black text-amber-500 group-hover:scale-105 transition-transform duration-300">
+              {stat.count}
+            </h3>
+            <p className="text-gray-400 text-xs sm:text-sm font-medium mt-2 tracking-wide uppercase">
+              {stat.label}
+            </p>
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
+import { HiMenu, HiX } from "react-icons/hi";
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -7,97 +8,106 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 20);
     };
 
     window.addEventListener("scroll", handleScroll);
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const linkClasses = ({ isActive }) =>
-    `transition-colors duration-300 ${
-      isActive
-        ? "text-purple-500"
-        : scrolled
-          ? "text-gray-700 hover:text-black"
-          : "text-gray-300 hover:text-white"
-    }`;
-
   const navLinks = [
-    { to: "/", label: "Home" },
-    { to: "/about", label: "About" },
-    { to: "/certificates", label: "Certificates" },
-    { to: "/experience", label: "Experience" },
-    { to: "/projects", label: "Projects" },
-    { to: "/skills", label: "Skills" },
+    { to: "/", label: "HOME" },
+    { to: "/about", label: "ABOUT" },
+    { to: "/certificates", label: "CERTIFICATES" },
+    { to: "/experience", label: "EXPERIENCE" },
+    { to: "/projects", label: "PROJECTS" },
+    { to: "/skills", label: "SKILLS" },
   ];
 
   return (
     <nav
-      className={`sticky top-0 z-50 px-6 md:px-16 py-6 transition-colors duration-300 ${
-        scrolled ? "bg-white" : "bg-black"
+      className={`sticky top-0 z-50 px-6 sm:px-10 md:px-16 py-5 transition-all duration-300 ${
+        scrolled
+          ? "bg-[#0B0C10]/90 backdrop-blur-md border-b border-gray-800/80 shadow-md shadow-black/40"
+          : "bg-[#0B0C10]"
       }`}
     >
-      <div className="flex items-center justify-between">
-        <div
-          className={`font-bold text-xl tracking-wide transition-colors duration-300 ${
-            scrolled ? "text-black" : "text-white"
-          }`}
-        >
-          JERANYAMA
-        </div>
-
-        <ul className="hidden md:flex gap-8 font-medium">
-          {navLinks.map((link) => (
-            <li key={link.to}>
-              <NavLink to={link.to} className={linkClasses}>
-                {link.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-
+      <div className="flex items-center justify-between max-w-7xl mx-auto">
         <NavLink
-          to="/contact"
-          className="hidden md:inline-block bg-purple-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-purple-700 transition"
+          to="/"
+          className="font-black text-xl tracking-widest text-white flex items-center gap-1.5"
         >
-          Contact
+          <span className="text-amber-500">SHAUN</span>
         </NavLink>
 
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className={`md:hidden text-3xl transition-colors duration-300 ${
-            scrolled ? "text-black" : "text-white"
-          }`}
-        >
-          {menuOpen ? "✕" : "☰"}
-        </button>
-      </div>
-
-      {menuOpen && (
-        <ul className="flex flex-col gap-4 mt-6 pb-4 md:hidden font-medium">
+        <ul className="hidden md:flex items-center gap-7 text-xs font-bold tracking-wider">
           {navLinks.map((link) => (
             <li key={link.to}>
               <NavLink
                 to={link.to}
-                className={linkClasses}
-                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  `transition-colors duration-200 py-1 ${
+                    isActive
+                      ? "text-amber-400 border-b-2 border-amber-500"
+                      : "text-gray-300 hover:text-amber-400"
+                  }`
+                }
               >
                 {link.label}
               </NavLink>
             </li>
           ))}
-          <li>
-            <NavLink
-              to="/contact"
-              onClick={() => setMenuOpen(false)}
-              className="inline-block bg-purple-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-purple-700 transition"
-            >
-              Contact
-            </NavLink>
-          </li>
         </ul>
+
+        <div className="hidden md:block">
+          <NavLink
+            to="/contact"
+            className="border border-amber-500 text-amber-400 hover:bg-amber-500 hover:text-black font-bold text-xs px-5 py-2 rounded-full transition duration-300 tracking-wider"
+          >
+            LET&apos;S TALK
+          </NavLink>
+        </div>
+
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+          className="md:hidden text-2xl text-gray-200 hover:text-amber-400 p-2 rounded-lg bg-gray-900 border border-gray-800"
+        >
+          {menuOpen ? <HiX /> : <HiMenu />}
+        </button>
+      </div>
+
+      {menuOpen && (
+        <div className="md:hidden mt-4 pb-6 pt-4 border-t border-gray-800 rounded-b-2xl bg-[#0B0C10] shadow-2xl">
+          <ul className="flex flex-col gap-4 text-sm font-semibold tracking-wider">
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <NavLink
+                  to={link.to}
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `block px-6 py-2 transition-colors ${
+                      isActive
+                        ? "text-amber-400 bg-gray-900/60 border-l-4 border-amber-500"
+                        : "text-gray-300 hover:text-amber-400"
+                    }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+            <li className="pt-2 px-6">
+              <NavLink
+                to="/contact"
+                onClick={() => setMenuOpen(false)}
+                className="block text-center w-full bg-amber-500 text-black font-bold py-3 rounded-full hover:bg-amber-400 transition"
+              >
+                LET&apos;S TALK
+              </NavLink>
+            </li>
+          </ul>
+        </div>
       )}
     </nav>
   );

@@ -3,10 +3,15 @@ import projects from "./ProjectsData";
 
 function Projects() {
   return (
-    <section className="bg-black px-6 md:px-16 py-16 md:py-20">
-      <h2 className="text-4xl md:text-5xl font-bold text-white mb-12 text-center md:text-left">Projects</h2>
+    <section className="bg-[#0B0C10] px-6 sm:px-10 md:px-16 pt-6 md:pt-10 pb-16 min-h-screen">
+      <div className="text-center mb-12">
+        
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-1">
+           Projects
+        </h2>
+      </div>
 
-      <div className="flex flex-col gap-10 max-w-3xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
