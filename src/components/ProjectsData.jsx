@@ -9,7 +9,7 @@ const projects = [
     id: 1,
     name: "Rumbidzai ECD School Management System",
     description:
-      "A fullnstack admin portal for managing classes, assigning teachers, tracking learner directories, and generating attendance reports.",
+      "A full stack admin portal for managing classes, assigning teachers, tracking learner directories, and generating attendance reports.",
     image: schoolMgmtImg,
     languages: ["React", "Node.js", "Express", "Prisma", "Tailwind CSS"],
     github: "https://github.com/shaunmicheal",
