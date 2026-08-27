@@ -18,12 +18,12 @@ function About() {
   ];
 
   return (
-    <section className="bg-[#0B0C10] text-gray-100 min-h-screen px-6 sm:px-10 md:px-16 py-16 md:py-24 flex flex-col gap-16 justify-center">
+    <section className="bg-[var(--color-dark-bg)] text-gray-100 min-h-screen px-6 sm:px-10 md:px-16 py-16 md:py-24 flex flex-col gap-16 justify-center">
       <div className="max-w-7xl mx-auto w-full flex flex-col lg:flex-row items-center justify-between gap-12">
         <div className="relative flex items-center justify-center w-full lg:w-1/2">
-          <div className="absolute inset-0 bg-amber-500/10 blur-3xl rounded-full pointer-events-none" />
+          <div className="absolute inset-0 bg-[var(--color-sand-muted)]/10 blur-3xl rounded-full pointer-events-none" />
 
-          <div className="relative p-2 bg-gradient-to-b from-amber-500/30 via-transparent to-amber-500/10 rounded-2xl border border-amber-500/20 shadow-2xl">
+          <div className="relative p-2 bg-gradient-to-b from-[var(--color-sand-muted)]/30 via-transparent to-[var(--color-teal-deep)]/40 rounded-2xl border border-[var(--color-sand-muted)]/20 shadow-2xl">
             <img
               src={AboutPic}
               alt="Shaun Jeranyama"
@@ -34,7 +34,7 @@ function About() {
 
         <div className="flex flex-col gap-6 max-w-xl text-center lg:text-left items-center lg:items-start w-full">
           <div>
-            <p className="text-amber-500 font-semibold tracking-widest text-sm uppercase">
+            <p className="text-[var(--color-sand-muted)] font-semibold tracking-widest text-sm uppercase">
               ABOUT ME
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-1">
@@ -42,19 +42,19 @@ function About() {
             </h2>
           </div>
 
-          <p className="text-gray-400 text-base sm:text-lg leading-relaxed">
+          <p className="text-gray-300 text-base sm:text-lg leading-relaxed">
             I'm a full stack developer with a strong focus on backend systems. I
             build fast, scalable and user friendly web applications utilizing
             modern technologies across the PERN and MERN stacks.
           </p>
 
-          <div className="w-full bg-[#12131A] p-6 rounded-2xl border border-gray-800/80 shadow-inner grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-left">
+          <div className="w-full bg-[var(--color-teal-deep)]/30 p-6 rounded-2xl border border-[var(--color-sand-muted)]/20 shadow-inner grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-left backdrop-blur-sm">
             {infoDetails.map((item, index) => (
               <div key={index} className="flex flex-col">
-                <span className="text-gray-500 text-xs font-semibold uppercase tracking-wider">
+                <span className="text-[var(--color-sand-muted)]/80 text-xs font-semibold uppercase tracking-wider">
                   {item.label}:
                 </span>
-                <span className="text-gray-200 font-medium truncate">
+                <span className="text-gray-100 font-medium truncate">
                   {item.value}
                 </span>
               </div>
@@ -64,22 +64,23 @@ function About() {
           <a
             href={Resume}
             download="Shaun_Jeranyama_Resume.pdf"
-            className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-black font-bold px-7 py-3.5 rounded-full transition duration-300 shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer mt-2"
+            className="inline-flex items-center gap-2 bg-[var(--color-sand-muted)] hover:bg-[#D8C7AD] text-[var(--color-dark-bg)] font-bold px-7 py-3.5 rounded-full transition duration-300 shadow-lg shadow-[var(--color-sand-muted)]/20 active:scale-95 cursor-pointer mt-2"
           >
             DOWNLOAD RESUME <HiDownload className="text-lg" />
           </a>
         </div>
       </div>
+
       <div className="max-w-7xl mx-auto w-full grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-6">
         {stats.map((stat, idx) => (
           <div
             key={idx}
-            className="bg-[#12131A] border border-gray-800 rounded-2xl p-6 text-center hover:border-amber-500/40 hover:-translate-y-1 transition duration-300 shadow-md group"
+            className="bg-[var(--color-teal-deep)]/20 border border-[var(--color-sand-muted)]/15 rounded-2xl p-6 text-center hover:border-[var(--color-sand-muted)]/40 hover:-translate-y-1 transition duration-300 shadow-md group"
           >
-            <h3 className="text-3xl sm:text-4xl font-black text-amber-500 group-hover:scale-105 transition-transform duration-300">
+            <h3 className="text-3xl sm:text-4xl font-black text-[var(--color-sand-muted)] group-hover:scale-105 transition-transform duration-300">
               {stat.count}
             </h3>
-            <p className="text-gray-400 text-xs sm:text-sm font-medium mt-2 tracking-wide uppercase">
+            <p className="text-gray-300 text-xs sm:text-sm font-medium mt-2 tracking-wide uppercase">
               {stat.label}
             </p>
           </div>

@@ -22,7 +22,7 @@ function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-zinc-900 rounded-2xl p-8 flex flex-col gap-5 w-full"
+      className="bg-[var(--color-teal-deep)]/20 border border-[var(--color-sand-muted)]/20 rounded-2xl p-8 flex flex-col gap-5 w-full backdrop-blur-sm shadow-lg"
     >
       <input
         type="text"
@@ -31,7 +31,7 @@ function ContactForm() {
         onChange={handleChange}
         required
         placeholder="Enter your name"
-        className="bg-zinc-800 text-white placeholder-gray-500 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-purple-500 transition"
+        className="bg-[var(--color-dark-bg)] text-white placeholder-gray-400 rounded-lg px-4 py-3 border border-[var(--color-sand-muted)]/15 outline-none focus:border-[var(--color-sand-muted)] focus:ring-1 focus:ring-[var(--color-sand-muted)] transition"
       />
 
       <input
@@ -41,7 +41,7 @@ function ContactForm() {
         onChange={handleChange}
         required
         placeholder="Enter your email"
-        className="bg-zinc-800 text-white placeholder-gray-500 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-purple-500 transition"
+        className="bg-[var(--color-dark-bg)] text-white placeholder-gray-400 rounded-lg px-4 py-3 border border-[var(--color-sand-muted)]/15 outline-none focus:border-[var(--color-sand-muted)] focus:ring-1 focus:ring-[var(--color-sand-muted)] transition"
       />
 
       <textarea
@@ -51,12 +51,12 @@ function ContactForm() {
         required
         rows={5}
         placeholder="Enter your message"
-        className="bg-zinc-800 text-white placeholder-gray-500 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-purple-500 transition resize-none"
+        className="bg-[var(--color-dark-bg)] text-white placeholder-gray-400 rounded-lg px-4 py-3 border border-[var(--color-sand-muted)]/15 outline-none focus:border-[var(--color-sand-muted)] focus:ring-1 focus:ring-[var(--color-sand-muted)] transition resize-none"
       ></textarea>
 
       <button
         type="submit"
-        className="bg-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-purple-500 transition cursor-pointer"
+        className="bg-[var(--color-sand-muted)] text-[var(--color-dark-bg)] font-bold px-6 py-3.5 rounded-full hover:bg-[#D8C7AD] transition duration-300 shadow-md active:scale-95 cursor-pointer mt-2"
       >
         Send Message
       </button>

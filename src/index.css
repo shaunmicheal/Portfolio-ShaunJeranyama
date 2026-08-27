@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+:root {
+  --color-teal-deep: #0f4c5c;
+  --color-sand-muted: #c9b79c;
+  --color-dark-bg: #0b2b33;
+  --color-off-white: #f4f1ea;
+}
+
 body {
-  background-color: black;
+  background-color: var(--color-dark-bg);
+  color: var(--color-off-white);
 }
