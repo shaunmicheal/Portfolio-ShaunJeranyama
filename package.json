@@ -10,12 +10,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.27",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-icons": "^5.7.0",
     "react-router-dom": "^7.18.1",
-    "tailwindcss": "^4.3.2"
+    "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "@types/react": "^19.2.17",
@@ -23,5 +24,18 @@
     "@vitejs/plugin-react": "^6.0.3",
     "oxlint": "^1.71.0",
     "vite": "^8.1.1"
-  }
+  },
+  "description": "A modern, responsive, and interactive personal portfolio website built using **React.js** and **Tailwind CSS**. This project showcases my skills, projects, experience, education and journey as a Software Engineering student while demonstrating modern frontend development practices.",
+  "main": "vite.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shaunmicheal/Portfolio-ShaunJeranyama.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/shaunmicheal/Portfolio-ShaunJeranyama/issues"
+  },
+  "homepage": "https://github.com/shaunmicheal/Portfolio-ShaunJeranyama#readme"
 }

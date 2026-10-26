@@ -1,13 +1,262 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+}
+
 :root {
-  --color-teal-deep: #0f4c5c;
-  --color-sand-muted: #c9b79c;
-  --color-dark-bg: #0b2b33;
-  --color-off-white: #f4f1ea;
+  --tracking-display: -0.04em;
+  --leading-display: 0.95;
+  /* Hero watery reveal colour (RGB, overridable). Calibrate against the reference recording. */
+  --hero-reveal-color-rgb: 0, 0, 0;
+}
+
+html {
+  background: #ffffff;
+  scrollbar-width: thin;
+  scrollbar-color: #000 #fff;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
-  background-color: var(--color-dark-bg);
-  color: var(--color-off-white);
+  margin: 0;
+  min-width: 320px;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #000;
+  color: #fff;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+/* Typography helpers */
+.display-tight {
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+}
+
+.label-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* Giant wordmark */
+.wordmark-giant {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+  font-size: clamp(4rem, 31vw, 34rem);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(2px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Header and menu */
+.blend-difference {
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.menu-link {
+  display: block;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-size: clamp(1.6rem, 5vw, 3.2rem);
+  text-transform: uppercase;
+  color: #000;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.menu-link:hover {
+  font-style: italic;
+}
+
+.menu-link:focus-visible,
+.pill-btn:focus-visible,
+.text-link:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Pills and links */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  padding: 1rem 1.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 300ms ease, background-color 300ms ease, color 300ms ease;
+}
+
+.pill-btn:hover {
+  transform: translateY(-2px);
+}
+
+.pill-btn--dark {
+  background: #000;
+  color: #fff;
+}
+
+.text-link {
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+
+.text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms ease;
+}
+
+.text-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Menu interaction region (hover/touch trigger, top-right) */
+[data-menu-region] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 100;
+}
+
+/* Abstract placeholder artwork (original CSS art) */
+.art {
+  position: relative;
+  overflow: hidden;
+  background: #0b0b0c;
+}
+
+.art--foil {
+  background:
+    radial-gradient(120% 90% at 20% 10%, #3d3f46 0%, transparent 55%),
+    radial-gradient(100% 100% at 85% 20%, #6d7078 0%, transparent 50%),
+    radial-gradient(120% 120% at 50% 100%, #232428 0%, #0b0b0c 70%),
+    linear-gradient(115deg, #17181b, #0b0b0c);
+}
+
+.art--chrome {
+  background:
+    radial-gradient(60% 45% at 30% 30%, rgba(255, 255, 255, 0.85) 0%, transparent 60%),
+    radial-gradient(50% 60% at 75% 70%, #585b63 0%, transparent 65%),
+    conic-gradient(from 210deg at 55% 45%, #101114, #3a3d44, #0c0d0f, #565963, #101114);
+}
+
+.art--mesh {
+  background:
+    radial-gradient(45% 55% at 25% 25%, rgba(88, 60, 220, 0.75) 0%, transparent 70%),
+    radial-gradient(50% 55% at 78% 30%, rgba(255, 92, 0, 0.65) 0%, transparent 70%),
+    #101014;
+}
+
+.art--blue {
+  background: radial-gradient(55% 60% at 50% 45%, #2e5bff 0%, #12246e 45%, #070b22 100%);
+}
+
+.art--dark {
+  background:
+    radial-gradient(80% 60% at 50% 120%, #2a2b30 0%, transparent 60%),
+    linear-gradient(180deg, #17181b 0%, #0a0a0b 100%);
+}
+
+.art-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.05) 0 1px,
+    transparent 1px 3px
+  );
+  pointer-events: none;
+}
+
+.art-asterisk {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.art-letter {
+  position: absolute;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.16);
+  line-height: 1;
+  user-select: none;
+}
+
+/* Horizontal featured-work track (scroll-controlled by GSAP). */
+.work-track {
+  overflow-x: hidden;
+  will-change: transform;
+}
+
+.work-image {
+  will-change: transform;
+}
+
+/* Reduced motion: complete static experience */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
