@@ -2,26 +2,31 @@ import { useLayoutEffect, useRef } from "react";
 import { gsap, prefersReducedMotion } from "../../lib/gsap";
 import { skills } from "../../data/content";
 
-// Chapter 07 — Skills, approach, capabilities.
-// Editorial groups rather than rounded cards. Revealed with paced animations.
 export default function SkillsChapter() {
   const rootRef = useRef(null);
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) return undefined;
 
     const ctx = gsap.context(() => {
-      const els = rootRef.current.querySelectorAll("[data-skill-group]");
-      gsap.set(els, { opacity: 0, y: 30 });
+      const groups = rootRef.current.querySelectorAll("[data-skill-group]");
 
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top 65%",
-          end: "bottom 30%",
-          scrub: 1,
-        },
-      }).to(els, { opacity: 1, y: 0, duration: 1, stagger: 0.15 });
+      gsap.fromTo(
+        groups,
+        { opacity: 0, x: 22 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top 72%",
+            once: true,
+          },
+        }
+      );
     }, rootRef);
 
     return () => ctx.revert();
@@ -31,43 +36,39 @@ export default function SkillsChapter() {
     <section
       ref={rootRef}
       id="skills"
-      className="relative min-h-svh bg-white text-black px-5 sm:px-8 py-24 sm:py-32 overflow-hidden"
+      className="home-section home-section--soft relative overflow-hidden px-5 py-24 sm:px-8 sm:py-32"
     >
-      <div className="max-w-[1400px] mx-auto">
-        <div className="mb-12">
-          <p className="text-[10px] tracking-[0.25em] font-bold text-black/40 uppercase mb-2">
-            {skills.label}
-          </p>
-          <h2 className="text-[clamp(2.5rem,8vw,5rem)] font-extrabold leading-[0.95] tracking-tight mb-6">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="mb-12 max-w-3xl md:mb-16">
+          <p className="home-eyebrow mb-4">{skills.label}</p>
+          <h2 id="skills-heading" className="text-[clamp(2.7rem,7vw,5.5rem)] font-medium leading-[0.94] tracking-[-0.06em]">
             {skills.heading}
           </h2>
-          <p className="text-lg text-black/60 leading-relaxed max-w-lg mb-2">
-            Technologies I work with, grouped by discipline. Every item here is
-            confirmed by actual project work — no padding.
-          </p>
-          <p className="text-[11px] tracking-[0.15em] font-bold text-black/30 uppercase">
-            Stack: React · TypeScript · Node.js · PostgreSQL · Tailwind CSS
+          <p className="mt-5 max-w-xl text-base leading-7 text-white/55 sm:text-lg">
+            Technologies grounded in the projects and work shown here.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="skills-grid">
           {skills.groups.map((group) => (
-            <div
+            <section
               key={group.title}
               data-skill-group
-              className="group border border-black/10 p-8 sm:p-10 rounded-[2px] hover:border-black/20 transition-colors"
+              className="skill-group"
+              aria-label={group.title}
             >
-              <h3 className="text-sm font-extrabold uppercase tracking-widest text-black/50 mb-6">
+              <h3 className="mb-5 text-sm font-semibold tracking-wide text-white/85">
                 {group.title}
               </h3>
-              <ul className="space-y-3">
+
+              <ul className="skill-group__list">
                 {group.items.map((item) => (
-                  <li key={item} className="text-lg font-medium leading-7 group-hover:text-black/80 transition-colors">
+                  <li key={item} className="skill-tag">
                     {item}
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
           ))}
         </div>
       </div>

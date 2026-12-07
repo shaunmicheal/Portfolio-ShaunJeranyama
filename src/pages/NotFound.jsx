@@ -1,17 +1,23 @@
 import { Link } from "react-router-dom";
 
-function NotFound() {
+export default function NotFound() {
   return (
-    <main className="flex min-h-svh flex-col items-start justify-center bg-white px-5 text-black sm:px-8">
-      <p className="label-caps">( 404 )</p>
-      <h1 className="display-tight mt-4 text-[clamp(3rem,10vw,8rem)] font-extrabold">
-        Nothin&apos; here.
-      </h1>
-      <Link to="/" className="pill-btn pill-btn--dark mt-8">
-        Back home →
-      </Link>
+    <main className="case-page case-page--missing">
+      <div className="case-page__inner">
+        <p className="case-eyebrow">( 404 )</p>
+        <h1 className="case-missing__title">
+          Nothing
+          <br />
+          <span>to see here.</span>
+        </h1>
+        <p className="case-intro">
+          The page you're looking for doesn't exist or may have moved.
+        </p>
+        <Link to="/" className="case-text-link">
+          <span>Return to homepage</span>
+          <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
     </main>
   );
 }
-
-export default NotFound;

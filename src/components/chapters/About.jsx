@@ -14,7 +14,27 @@ export default function AboutChapter() {
 
     const ctx = gsap.context(() => {
       const els = rootRef.current.querySelectorAll("[data-about-copy]");
+      const portrait = rootRef.current.querySelector("[data-about-image]");
+
       gsap.set(els, { opacity: 0, y: 30 });
+
+      if (portrait) {
+        gsap.fromTo(
+          portrait,
+          { clipPath: "inset(0 0 16% 0)", scale: 1.035 },
+          {
+            clipPath: "inset(0 0 0% 0)",
+            scale: 1,
+            duration: 1.2,
+            ease: "power3.inOut",
+            scrollTrigger: {
+              trigger: portrait,
+              start: "top 78%",
+              once: true,
+            },
+          }
+        );
+      }
 
       gsap.timeline({
         scrollTrigger: {
@@ -33,59 +53,84 @@ export default function AboutChapter() {
     <section
       ref={rootRef}
       id="about"
-      className="relative min-h-svh bg-white text-black px-5 sm:px-8 py-24 sm:py-32 overflow-hidden"
+      className="home-section relative overflow-hidden px-5 py-24 sm:px-8 sm:py-32"
     >
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-        {/* Portrait — deliberate image composition, left column on desktop */}
-        <div className="lg:col-span-6 relative">
-          <div className="relative overflow-hidden rounded-[2px] aspect-[4/5] bg-black/5">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 lg:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+        <div className="relative">
+          <div className="about-portrait relative aspect-[4/5] overflow-hidden" data-about-image>
             <img
               src={AboutPic}
               alt="Shaun Takunda Jeranyama"
-              className="w-full h-full object-cover object-top transition-transform duration-1000 ease group-hover:scale-105"
+              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.025]"
+              loading="lazy"
+              decoding="async"
             />
+            <span className="absolute bottom-5 left-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
+              Shaun Takunda Jeranyama
+            </span>
           </div>
         </div>
 
-        {/* Copy — right column on desktop */}
-        <div className="lg:col-span-6 flex flex-col justify-center">
+        <div className="flex flex-col justify-center">
           <p
             data-about-copy
-            className="text-[10px] tracking-[0.25em] font-bold text-black/40 uppercase mb-6"
+            className="home-eyebrow mb-5"
           >
             {about.label}
           </p>
           <h2
             data-about-copy
-            className="text-[clamp(2.5rem,8vw,5rem)] font-extrabold leading-[0.95] tracking-tight mb-8"
+            className="max-w-3xl text-[clamp(2.5rem,6vw,5.25rem)] font-medium leading-[0.96] tracking-[-0.06em]"
           >
-            Practical software, built with intention.
+            {about.heading}
           </h2>
           <p
             data-about-copy
-            className="text-lg text-black/60 leading-relaxed mb-8 max-w-xl"
+            className="mt-7 max-w-2xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8"
           >
             {about.paragraph}
           </p>
           <p
             data-about-copy
-            className="text-lg text-black/60 leading-relaxed mb-10 max-w-xl"
+            className="mt-4 max-w-2xl text-base leading-7 text-white/55 sm:text-lg sm:leading-8"
           >
             {about.approach}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <p data-about-copy className="mt-5 text-sm font-medium text-white/65">
+            {about.roleLabel}
+          </p>
+
+          <div
+            data-about-copy
+            className="mt-7 border-l border-white/25 pl-5"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-semibold text-white">
+                {about.experience.role} · {about.experience.organization}
+              </p>
+              <p className="text-xs font-medium uppercase tracking-[0.15em] text-white/40">
+                {about.experience.period}
+              </p>
+            </div>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-white/50">
+              {about.experience.description}
+            </p>
+          </div>
+
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
             <a
               href={about.cv}
-              className="inline-flex items-center gap-2 pill-btn pill-btn--dark"
+              download="Shaun Jeranyama CV.pdf"
+              className="home-button home-button--primary"
             >
               {about.cvLabel} <span aria-hidden="true">→</span>
             </a>
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-2 text-[11px] font-bold text-black tracking-widest uppercase hover:text-black/70 transition"
+              className="home-button home-button--secondary"
             >
-              Email me <span aria-hidden="true">→</span>
+              Email me <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

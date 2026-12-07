@@ -13,7 +13,7 @@ export const site = {
   fullName: "Shaun Takunda Jeranyama",
   wordmark: "SHAUN",
   headerMark: "S'",
-  role: "Software developer",
+  role: "Software Engineer",
   // Empty bookingUrl falls back to an email-based CTA (no invented calendar links).
   bookingUrl: "",
   email: "shaunjeranyama@gmail.com",
@@ -24,80 +24,89 @@ export const site = {
 };
 
 export const hero = {
-  // Developer positioning statement shown beneath the wordmark.
   position:
-    "Full-stack software developer — React, JavaScript/TypeScript, Node.js, APIs, databases, and AI-integrated applications.",
-  bookCallLabel: "Get in touch",
+    "I build practical web applications and APIs, with a focus on clear workflows and useful outcomes.",
+  workLabel: "Explore my work",
+  contactLabel: "Contact me",
 };
 
 export const statement = {
-  // Chapter 02 — manifesto editorial copy.
-  label: "( 02 / Introduction )",
+  label: "APPROACH",
   lines: [
-    "I build useful software.",
-    "Combining engineering with thoughtful problem-solving.",
+    "Understand the work.",
+    "Build what is useful.",
   ],
+  paragraph:
+    "I like understanding how work actually gets done before choosing the tools. Then I shape a clear, reliable workflow around the need and keep the solution maintainable.",
 };
 
 export const worksIntro = {
-  statement: ["Good projects work.", "Great projects surprise."],
+  statement: ["Built with care.", "Made to be useful."],
   viewAllLabel: "View all works",
 };
 
 // Chapter 03 featured-work selection (subset of the full archive).
 export const featured = {
-  label: "( 03 / Featured work )",
+  label: "SELECTED WORK",
   heading: "Selected projects",
 };
 
 export const showreel = {
-  // Large showreel visual. "" renders a dark gallery-room placeholder.
-  // Drop a file into public/media/ and set the path here, e.g. "/media/showreel.mp4".
+  label: "A WORKING PRINCIPLE",
   video: "",
   videoPoster: "",
 };
 
 export const about = {
-  label: "( 06 / About me )",
+  label: "ABOUT",
+  heading: "Software engineering, grounded in real-world support.",
   paragraph:
-    "I started with a paradox: an empty editor, open enough to become anything. An application, a system, an API, a product. Every line is a decision about what something should do, how it should feel, and who it should serve.",
+    "I’m Shaun Takunda Jeranyama, a software engineer based in Zimbabwe. I build practical digital products that solve real problems through clear workflows and thoughtful engineering.",
   approach:
-    "I work with React and JavaScript/TypeScript on the front end, Node.js and Express for APIs, PostgreSQL for databases, and I integrate AI and automation where they genuinely improve how a product works. My focus is practical software — reliable, maintainable, and built around real user needs.",
+    "My work spans frontend and backend development, APIs, databases, and AI-assisted prototypes. I try to understand the workflow first, choose tools that fit, and build with the people using the software in mind.",
+  experience: {
+    role: "IT Assistant",
+    organization: "REA",
+    period: "2025–2026",
+    description:
+      "Supported technical infrastructure, hardware systems, IT operations, network troubleshooting, and software maintenance across regional electrification initiatives in Masvingo.",
+  },
+  roleLabel: "Software Engineer",
   // CV link — existing PDF, served from public/documents/.
   cv: "/documents/Shaun Jeranyama CV.pdf",
   cvLabel: "Download CV",
 };
 
 export const skills = {
-  label: "( 07 / Skills & capabilities )",
-  heading: "Nothing without tools :",
+  label: "CAPABILITIES",
+  heading: "A practical toolkit.",
   groups: [
     {
-      title: "Frontend engineering",
-      items: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "HTML5", "CSS3"],
+      title: "Languages & frontend",
+      items: ["JavaScript", "TypeScript", "Python", "React", "Next.js", "HTML", "CSS", "Tailwind CSS"],
     },
     {
-      title: "Backend and APIs",
+      title: "Backend & APIs",
       items: ["Node.js", "Express", "REST APIs", "API integration"],
     },
     {
-      title: "Databases",
-      items: ["PostgreSQL", "Prisma", "Supabase"],
+      title: "Data & persistence",
+      items: ["PostgreSQL", "Prisma", "Supabase", "GeoPandas", "Pandas"],
     },
     {
-      title: "AI integration and automation",
-      items: ["Gemini API", "AI-powered tools", "Automation"],
+      title: "AI, mobile & geospatial",
+      items: ["Gemini API", "React Native", "Expo", "Streamlit", "Folium"],
     },
     {
-      title: "Tools and workflow",
-      items: ["Git and GitHub", "VS Code", "Vercel", "Streamlit", "Python"],
+      title: "Tools & workflow",
+      items: ["Git", "GitHub", "VS Code", "Vercel"],
     },
   ],
 };
 
 export const footer = {
-  headline: ["Let's start", "from nothin'."],
-  emailLabel: "Email me @",
+  headline: ["Have a project", "in mind?"],
+  emailLabel: "Email Shaun",
   bottomLine: "(c) 2026 Shaun Takunda Jeranyama",
 };
 

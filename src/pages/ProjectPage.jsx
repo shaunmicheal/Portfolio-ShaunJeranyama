@@ -2,119 +2,221 @@ import { useLayoutEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 import projects from "../data/work";
+import PlaceholderArt from "../components/PlaceholderArt";
+import ProjectVideoPreview from "../components/ProjectVideoPreview";
 
-// Individual project case-study page at /works/:slug.
-// Every slug from work.js resolves correctly; unknown slugs fall through to
-// the NotFound route via the router's * path (handled in App.jsx).
 export default function ProjectPage() {
   const rootRef = useRef(null);
   const { slug } = useParams();
-  const project = projects.find((p) => p.slug === slug);
-  const index = projects.findIndex((p) => p.slug === slug);
-  const next = projects[(index + 1) % projects.length];
+
+  const archiveProjects = projects.filter((project) => project.inArchive !== false);
+  const project = archiveProjects.find((item) => item.slug === slug);
+  const index = archiveProjects.findIndex((item) => item.slug === slug);
+  const next = archiveProjects[(index + 1) % archiveProjects.length];
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion() || !project) return;
+    if (prefersReducedMotion() || !project || !rootRef.current) return undefined;
 
-    const ctx = gsap.context(() => {
-      const els = rootRef.current.querySelectorAll("[data-case-reveal]");
-      gsap.set(els, { opacity: 0, y: 30 });
+    const context = gsap.context(() => {
+      const elements = gsap.utils.toArray("[data-case-reveal]", rootRef.current);
 
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top 60%",
-          end: "bottom 20%",
-          scrub: 1,
-        },
-      }).to(els, { opacity: 1, y: 0, duration: 1, stagger: 0.1 });
+      elements.forEach((element) => {
+        gsap.fromTo(
+          element,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 91%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      const image = rootRef.current.querySelector("[data-case-image]");
+      if (image) {
+        gsap.fromTo(
+          image,
+          { scale: 1.045 },
+          {
+            scale: 1,
+            duration: 1.2,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: image,
+              start: "top 90%",
+              once: true,
+            },
+          }
+        );
+      }
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => context.revert();
   }, [slug, project]);
+
   if (!project) {
     return (
-      <main className="bg-white px-5 pb-24 pt-28 text-black sm:px-8">
-        <h1 className="display-tight text-[clamp(3rem,10vw,6rem)] font-extrabold">
-          Project not found.
-        </h1>
-        <Link to="/works" className="text-link mt-6 inline-block">
-          Back to all works →
-        </Link>
+      <main className="case-page case-page--missing">
+        <div className="case-page__inner">
+          <p className="case-eyebrow">( 404 )</p>
+          <h1 className="case-missing__title">
+            This project
+            <br />
+            <span>isn't here.</span>
+          </h1>
+          <p className="case-intro">
+            The page may have moved, or the address may be incorrect.
+          </p>
+          <Link to="/works" className="case-text-link">
+            <span>Explore all projects</span>
+            <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
       </main>
     );
   }
 
   return (
-    <main ref={rootRef} className="bg-white px-5 pb-24 pt-28 text-black sm:px-8">
-      <div className="max-w-[1200px] mx-auto">
-        <p className="text-[10px] tracking-[0.25em] font-bold text-black/40 uppercase mb-4">
-          ( {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")} )
-        </p>
-        <h1 className="display-tight text-[clamp(2.5rem,8vw,5rem)] font-extrabold leading-[0.95] tracking-tight mb-6" data-case-reveal>
-          {project.name}
-        </h1>
-        <p className="text-lg text-black/60 leading-relaxed mb-8 max-w-2xl" data-case-reveal>
-          {project.tagline}
-        </p>
+    <main ref={rootRef} className="case-page">
+      <div className="case-page__inner">
+        <nav className="case-breadcrumb" aria-label="Breadcrumb">
+          <Link to="/works">Works</Link>
+          <span aria-hidden="true">/</span>
+          <span>{project.name}</span>
+        </nav>
 
-        <div className="mb-16" data-case-reveal>
-          <div className="relative overflow-hidden rounded-[2px] bg-black/5 aspect-[3/2] mb-8">
-            <img
-              src={project.cover}
-              alt={project.coverAlt}
-              className="w-full h-full object-cover"
-            />
+        <header className="case-header">
+          <div className="case-header__meta">
+            <p className="case-eyebrow">{project.category}</p>
+            <p className="case-counter" aria-label={`Project ${index + 1} of ${archiveProjects.length}`}>
+              {String(index + 1).padStart(2, "0")} / {String(archiveProjects.length).padStart(2, "0")}
+            </p>
           </div>
-          <p className="text-black/60 leading-relaxed max-w-2xl">
-            {project.description}
+
+          <h1 className="case-title" data-case-reveal>
+            {project.name}
+          </h1>
+
+          <p className="case-tagline" data-case-reveal>
+            {project.tagline}
           </p>
-        </div>
 
-        <div className="flex flex-wrap gap-2 mb-12" data-case-reveal>
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-[10px] border border-black/20 px-2.5 py-0.5 rounded text-black/40 tracking-[0.12em] uppercase"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+          <div className="case-header__actions" data-case-reveal>
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noreferrer" className="case-action case-action--primary">
+                Visit live project <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {project.githubUrl && (
+              <a href={project.githubUrl} target="_blank" rel="noreferrer" className="case-action">
+                View repository <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </header>
 
-        <div className="flex flex-wrap gap-6 mb-20" data-case-reveal>
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-black text-white font-bold tracking-widest text-sm uppercase hover:bg-black/90 transition"
-            >
-              Live project ↗
-            </a>
-          )}
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[11px] font-bold text-black tracking-widest uppercase hover:text-black/70 transition"
-            >
-              GitHub ↗
-            </a>
-          )}
-        </div>
-
-        <div className="border-t border-black/10 pt-12" data-case-reveal>
-          <p className="text-[10px] tracking-[0.25em] font-bold text-black/40 uppercase mb-4">
-            Next project
+        <section className="case-media" aria-label="Project media" data-case-reveal>
+          <div className="case-media__frame">
+            <div className="case-media__image" data-case-image>
+              {project.cover ? (
+                <img src={project.cover} alt={project.coverAlt} />
+              ) : (
+                <PlaceholderArt
+                  variant={project.artVariant || "dark"}
+                  label={`${project.name} — project artwork; no screenshot available`}
+                  className="h-full w-full"
+                  rounded={false}
+                />
+              )}
+            </div>
+          </div>
+          <p className="case-media__caption">
+            {project.cover ? "Project interface" : "Concept artwork · no project screenshot available"}
           </p>
-          <Link to={`/works/${next.slug}`} className="text-3xl font-extrabold text-black hover:text-black/70 transition">
-            {next.name} →
+        </section>
+
+        <section className="case-overview" data-case-reveal>
+          <div className="case-section-label">
+            <span>01</span>
+            <span>Overview</span>
+          </div>
+          <div className="case-overview__content">
+            <h2>What it does.</h2>
+            <p>{project.description}</p>
+          </div>
+        </section>
+
+        {project.previewVideo && (
+          <section className="case-video" data-case-reveal>
+            <div className="case-section-label">
+              <span>02</span>
+              <span>Project preview</span>
+            </div>
+            <ProjectVideoPreview
+              key={project.previewVideo}
+              name={project.name}
+              src={project.previewVideo}
+              poster={project.cover}
+            />
+          </section>
+        )}
+
+        <section className="case-details" data-case-reveal>
+          <div className="case-section-label">
+            <span>{project.previewVideo ? "03" : "02"}</span>
+            <span>Project details</span>
+          </div>
+
+          <div className="case-details__grid">
+            <div className="case-detail">
+              <p className="case-detail__label">Category</p>
+              <p>{project.category}</p>
+            </div>
+            <div className="case-detail">
+              <p className="case-detail__label">Status</p>
+              <p>{project.status}</p>
+            </div>
+            <div className="case-detail case-detail--wide">
+              <p className="case-detail__label">Contribution</p>
+              <p>{project.contribution}</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="case-stack" data-case-reveal>
+          <div className="case-section-label">
+            <span>{project.previewVideo ? "04" : "03"}</span>
+            <span>Technology</span>
+          </div>
+          <div className="case-stack__content">
+            <h2>Tools behind the work.</h2>
+            <ul className="case-stack__list" aria-label="Technologies used">
+              {project.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <footer className="case-next" data-case-reveal>
+          <div>
+            <p className="case-eyebrow">Continue exploring</p>
+            <p className="case-next__label">Next project</p>
+            <Link to={`/works/${next.slug}`} className="case-next__title">
+              {next.name} <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <Link to="/works" className="case-next__back">
+            All projects <span aria-hidden="true">↑</span>
           </Link>
-        </div>
+        </footer>
       </div>
     </main>
   );
 }
-

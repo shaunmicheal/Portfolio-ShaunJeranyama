@@ -2,58 +2,68 @@ import { useLayoutEffect, useRef } from "react";
 import { gsap, prefersReducedMotion } from "../../lib/gsap";
 import { statement } from "../../data/content";
 
-// Chapter 02 — Introduction / manifesto.
-// Large editorial typography that reveals on scroll. Spacious composition;
-// the typography dominates the section.
 export default function Manifesto() {
   const rootRef = useRef(null);
-  const lineRef0 = useRef(null);
-  const lineRef1 = useRef(null);
+  const firstLineRef = useRef(null);
+  const secondLineRef = useRef(null);
+  const paragraphRef = useRef(null);
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return;
+    const root = rootRef.current;
+    if (!root || prefersReducedMotion()) return undefined;
 
-    const ctx = gsap.context(() => {
-      gsap.set([lineRef0.current, lineRef1.current], { opacity: 0, y: 30 });
+    const context = gsap.context(() => {
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: root,
+            start: "top 72%",
+            once: true,
+          },
+        })
+        .fromTo(
+          [firstLineRef.current, secondLineRef.current, paragraphRef.current],
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power2.out",
+            stagger: 0.12,
+          }
+        );
+    }, root);
 
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1,
-        },
-      })
-        .to(lineRef0.current, { opacity: 1, y: 0, duration: 1 }, 0)
-        .to(lineRef1.current, { opacity: 1, y: 0, duration: 1 }, 0.25);
-    }, rootRef);
-
-    return () => ctx.revert();
+    return () => context.revert();
   }, []);
 
   return (
     <section
       ref={rootRef}
       id="introduction"
-      className="min-h-svh bg-white text-black px-5 sm:px-8 py-20 sm:py-32"
+      aria-labelledby="manifesto-heading"
+      className="manifesto-section px-5 py-28 sm:px-8 sm:py-36 lg:py-44"
     >
-      <div className="max-w-3xl mx-auto">
-        <p className="text-[10px] tracking-[0.25em] font-bold text-black/40 uppercase mb-10">
-          {statement.label}
-        </p>
-        <h2 className="text-[clamp(3rem,10vw,7rem)] font-extrabold leading-[0.9] tracking-tight mb-10">
-          <span ref={lineRef0} data-manifesto-line>
+      <div className="manifesto-section__inner mx-auto max-w-[1440px]">
+        <p className="manifesto-section__label">{statement.label}</p>
+
+        <h2
+          id="manifesto-heading"
+          className="manifesto-section__heading"
+        >
+          <span ref={firstLineRef} className="manifesto-section__line">
             {statement.lines[0]}
           </span>
-          <br />
-          <span ref={lineRef1} data-manifesto-line>
+          <span
+            ref={secondLineRef}
+            className="manifesto-section__line manifesto-section__line--offset"
+          >
             {statement.lines[1]}
           </span>
         </h2>
-        <p className="text-lg text-black/60 leading-relaxed max-w-xl">
-          Practical software that solves real problems — built with React,
-          JavaScript/TypeScript, Node.js, PostgreSQL, and AI-integrated
-          automation.
+
+        <p ref={paragraphRef} className="manifesto-section__copy">
+          {statement.paragraph}
         </p>
       </div>
     </section>

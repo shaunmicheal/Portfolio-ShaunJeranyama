@@ -2,95 +2,170 @@ import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 import projects from "../data/work";
+import PlaceholderArt from "../components/PlaceholderArt";
 
-// Chapter 04 — Dedicated work archive at /works.
-// Genuine project index: real previews, descriptions, tech tags, links to
-// individual case studies at /works/:slug. Not just the homepage title
-// changed.
+const archiveProjects = projects.filter((project) => project.inArchive !== false);
+
+const projectGroups = [
+  {
+    title: "Software engineering",
+    projects: archiveProjects.filter(
+      (project) => project.category !== "Visual design"
+    ),
+  },
+  {
+    title: "Visual design",
+    projects: archiveProjects.filter(
+      (project) => project.category === "Visual design"
+    ),
+  },
+];
+
 export default function WorksPage() {
   const rootRef = useRef(null);
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) return undefined;
 
-    const ctx = gsap.context(() => {
-      const items = rootRef.current.querySelectorAll("[data-work-card]");
-      gsap.set(items, { opacity: 0, y: 30 });
+    const context = gsap.context(() => {
+      gsap.utils
+        .toArray("[data-archive-card]", rootRef.current)
+        .forEach((card) => {
+          const media = card.querySelector("[data-archive-zoom]");
 
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top 60%",
-          end: "bottom 20%",
-          scrub: 1,
-        },
-      }).to(items, { opacity: 1, y: 0, duration: 1, stagger: 0.1 });
+          if (!media) return;
+
+          gsap.fromTo(
+            media,
+            { scale: 1.14 },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 92%",
+                end: "bottom 18%",
+                scrub: 0.75,
+              },
+            }
+          );
+        });
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => context.revert();
   }, []);
 
   return (
-    <main className="bg-white text-black px-5 sm:px-8 py-24 sm:py-32">
-      <div className="max-w-[1400px] mx-auto">
-        <div className="mb-16">
-          <p className="text-[10px] tracking-[0.25em] font-bold text-black/40 uppercase mb-2">
-            ( 04 / Work archive )
-          </p>
-          <h1 className="text-[clamp(3rem,10vw,7rem)] font-extrabold leading-[0.9] tracking-tight mb-6">
-            Selected projects
-          </h1>
-          <p className="text-lg text-black/60 leading-relaxed max-w-xl">
-            A considered index of real work — each project links to its own
-            case study. Built with React, Node.js, PostgreSQL, and practical
-            engineering.
-          </p>
-        </div>
+    <main className="works-archive">
+      <div className="works-archive__inner">
+        <header className="works-archive__header">
+          <p className="works-archive__eyebrow">Work archive</p>
 
-        <ul ref={rootRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-          {projects.map((project, index) => (
-            <li
-              key={project.slug}
-              data-work-card
-              className="border border-black/10 p-8 sm:p-10 rounded-[2px] group hover:border-black/20 transition-colors flex flex-col h-full"
-            >
-              <Link to={`/works/${project.slug}`} className="flex flex-col gap-4 h-full">
-                <div className="relative overflow-hidden rounded-[2px] bg-black/5 aspect-[4/3] group-hover:scale-105 transition-transform duration-700">
-                  <img
-                    src={project.cover}
-                    alt={project.coverAlt}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
+          <h1 className="works-archive__title">
+            Selected
+            <br />
+            <span>projects.</span>
+          </h1>
+
+          <p className="works-archive__intro">
+            Software projects and a separate visual-design section. Repository
+            and live-project links appear only when available.
+          </p>
+        </header>
+
+        <div ref={rootRef} className="works-archive__groups">
+          {projectGroups
+            .filter((group) => group.projects.length > 0)
+            .map((group) => (
+              <section
+                key={group.title}
+                className="works-archive__group"
+                aria-label={group.title}
+              >
+                <div className="works-archive__group-heading">
+                  <h2>{group.title}</h2>
+                  <span>
+                    {String(group.projects.length).padStart(2, "0")} projects
+                  </span>
                 </div>
-                <span className="text-[10px] tracking-[0.2em] font-bold text-black/30 uppercase">
-                  0{index + 1}
-                </span>
-                <h3 className="text-xl font-extrabold leading-[1.1] group-hover:text-black/70 transition-colors">
-                  {project.name}
-                </h3>
-                <p className="text-sm text-black/50 leading-relaxed flex-1">
-                  {project.tagline}
-                </p>
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] border border-black/20 px-2.5 py-0.5 rounded text-black/40 tracking-[0.12em] uppercase"
+
+                <ul className="works-archive__grid">
+                  {group.projects.map((project, index) => (
+                    <li
+                      key={project.slug}
+                      data-archive-card
+                      className="works-archive__card"
                     >
-                      {tag}
-                    </span>
+                      <Link
+                        to={`/works/${project.slug}`}
+                        className="works-archive__card-link"
+                        aria-label={`View case study: ${project.name}`}
+                      >
+                        <div className="works-archive__media">
+                          <div
+                            className="works-archive__media-inner"
+                            data-archive-zoom
+                          >
+                            {project.cover ? (
+                              <img
+                                src={project.cover}
+                                alt={project.coverAlt}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            ) : (
+                              <PlaceholderArt
+                                variant={project.artVariant || "dark"}
+                                label={`${project.name} — no project screenshot available`}
+                                className="h-full w-full"
+                                rounded={false}
+                              />
+                            )}
+                          </div>
+
+                          <span className="works-archive__index">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+
+                          {!project.cover && (
+                            <span className="works-archive__media-note">
+                              Project artwork
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="works-archive__card-copy">
+                          <p className="works-archive__category">
+                            {project.category}
+                          </p>
+
+                          <h3>{project.name}</h3>
+
+                          <p className="works-archive__tagline">
+                            {project.tagline}
+                          </p>
+
+                          <ul
+                            className="works-archive__tags"
+                            aria-label="Technologies"
+                          >
+                            {project.tags.map((tag) => (
+                              <li key={tag}>{tag}</li>
+                            ))}
+                          </ul>
+
+                          <span className="works-archive__case-link">
+                            View case study <span aria-hidden="true">↗</span>
+                          </span>
+                        </div>
+                      </Link>
+                    </li>
                   ))}
-                </div>
-                <span className="mt-6 inline-block text-[11px] font-bold text-black tracking-widest group-hover:translate-x-1 transition-transform">
-                  Case study →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                </ul>
+              </section>
+            ))}
+        </div>
       </div>
     </main>
   );
 }
-

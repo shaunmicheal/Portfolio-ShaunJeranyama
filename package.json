@@ -25,7 +25,7 @@
     "oxlint": "^1.71.0",
     "vite": "^8.1.1"
   },
-  "description": "A modern, responsive, and interactive personal portfolio website built using **React.js** and **Tailwind CSS**. This project showcases my skills, projects, experience, education and journey as a Software Engineering student while demonstrating modern frontend development practices.",
+  "description": "A modern, responsive portfolio showcasing Shaun Takunda Jeranyama's software engineering work, projects, technical experience, and professional practice, built with React and Tailwind CSS.",
   "main": "vite.config.js",
   "repository": {
     "type": "git",

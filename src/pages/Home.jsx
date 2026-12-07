@@ -5,11 +5,12 @@ import WorksBridge from "../components/chapters/WorksBridge";
 import StatementVideo from "../components/StatementVideo";
 import AboutChapter from "../components/chapters/About";
 import SkillsChapter from "../components/chapters/Skills";
+import CertificationsChapter from "../components/chapters/Certifications";
 import ContactChapter from "../components/chapters/Contact";
 
-// Homepage chapters in order:
-// 01 Hero → 02 Manifesto → 03 Featured work → 04 Works bridge → 05 Showreel →
-// 06 About → 07 Skills → 08 Contact/closing
+// Homepage chapters:
+// 01 Hero → 02 Manifesto → 03 Featured work → 04 Works bridge →
+// 05 Showreel → 06 About → 07 Skills → 08 Certifications → 09 Contact
 function Home() {
   return (
     <main>
@@ -20,6 +21,7 @@ function Home() {
       <StatementVideo />
       <AboutChapter />
       <SkillsChapter />
+      <CertificationsChapter />
       <ContactChapter />
     </main>
   );

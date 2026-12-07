@@ -37,19 +37,23 @@ export default function WorksBridge() {
   return (
     <section
       ref={rootRef}
-      className="min-h-svh bg-black text-white px-5 sm:px-8 py-20 sm:py-32 flex flex-col items-center justify-center text-center"
+      className="home-section home-section--bridge relative flex min-h-[65svh] flex-col items-center justify-center overflow-hidden px-5 py-24 text-center sm:px-8 sm:py-32"
     >
-      <div data-bridge-reveal className="max-w-2xl mx-auto">
-        <p className="text-[10px] tracking-[0.25em] font-bold text-white/40 uppercase mb-6">
+      <div data-bridge-reveal className="relative z-10 mx-auto max-w-3xl">
+        <p className="home-eyebrow mb-6">
           {worksIntro.statement[0]}
         </p>
-        <h2 className="text-[clamp(3rem,10vw,6rem)] font-extrabold leading-[0.9] tracking-tight mb-8 text-white">
+        <h2 className="text-[clamp(3rem,9vw,7rem)] font-medium leading-[0.92] tracking-[-0.06em]">
           {worksIntro.statement[1]}
         </h2>
-        <div className="mt-10 sm:mt-16 flex flex-col sm:flex-row items-center justify-center gap-6">
+        <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-white/55 sm:text-lg">
+          Browse the complete collection, from software products and prototypes
+          to a separate visual-design project.
+        </p>
+        <div className="mt-9 flex flex-col items-center justify-center gap-6 sm:mt-12 sm:flex-row">
           <Link
             to="/works"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-bold tracking-widest text-sm uppercase hover:bg-black/10 transition"
+            className="home-button home-button--secondary"
           >
             {worksIntro.viewAllLabel} <span aria-hidden="true">→</span>
           </Link>
